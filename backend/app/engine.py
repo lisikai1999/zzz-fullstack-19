@@ -250,7 +250,8 @@ def simulate_inventory_forward(
     reorder_point: float,
     order_quantity: float,
     horizon_days: int = 180,
-    n_simulations: int = 200
+    n_simulations: int = 200,
+    random_seed: int = None
 ) -> float:
     """
     Monte Carlo forward simulation of inventory under a (ROP, Q) policy.
@@ -263,7 +264,7 @@ def simulate_inventory_forward(
     if avg_daily_demand <= 0 or horizon_days <= 0:
         return 0.0
 
-    rng = np.random.default_rng(42)
+    rng = np.random.default_rng(random_seed)
     total_stockout_days = 0
     total_sim_days = n_simulations * horizon_days
 

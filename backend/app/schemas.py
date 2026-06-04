@@ -96,6 +96,8 @@ class SimulationParams(BaseModel):
     service_level: float = 0.95
     lead_time_override: Optional[int] = None
     demand_multiplier: float = 1.0
+    n_simulations: int = 200
+    random_seed: Optional[int] = None
 
 
 class SimulationResult(BaseModel):

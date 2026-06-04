@@ -44,6 +44,30 @@
             placeholder="使用默认值"
           />
         </div>
+        <div class="param-group">
+          <label>仿真次数 ({{ params.n_simulations }})</label>
+          <input
+            type="range"
+            v-model.number="params.n_simulations"
+            min="50"
+            max="1000"
+            step="50"
+          />
+          <div class="range-labels">
+            <span>50</span><span>1000</span>
+          </div>
+        </div>
+        <div class="param-group">
+          <label>随机种子</label>
+          <input
+            type="number"
+            v-model.number="params.random_seed"
+            min="0"
+            max="999999"
+            placeholder="留空使用真随机"
+          />
+          <div class="param-hint">设置固定值可复现结果</div>
+        </div>
         <button class="run-btn" @click="runSimulation" :disabled="loading">
           {{ loading ? '计算中...' : '运行模拟' }}
         </button>
@@ -124,7 +148,9 @@ const urgencyLabels = { critical: '紧急', warning: '预警', normal: '正常' 
 const params = ref({
   service_level: 0.95,
   demand_multiplier: 1.0,
-  lead_time_override: null
+  lead_time_override: null,
+  n_simulations: 200,
+  random_seed: null
 })
 
 const result = ref(null)
@@ -140,6 +166,9 @@ async function runSimulation() {
     const payload = { ...params.value }
     if (!payload.lead_time_override) {
       delete payload.lead_time_override
+    }
+    if (payload.random_seed === null || payload.random_seed === '') {
+      delete payload.random_seed
     }
     const resp = await axios.post('/api/simulate', payload)
     result.value = resp.data
@@ -257,6 +286,11 @@ function renderChart() {
   font-size: 11px;
   color: var(--text-muted);
   margin-top: 2px;
+}
+.param-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 4px;
 }
 
 .run-btn {
